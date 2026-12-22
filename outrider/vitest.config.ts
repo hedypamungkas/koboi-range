@@ -11,6 +11,9 @@ export default defineConfig({
     cloudflareTest({
       main: "src/index.ts",
       miniflare: {
+        // Keep in sync with wrangler.jsonc. Unset, the pool defaults to TODAY, which the locked
+        // workerd binary rejects once the calendar passes the newest date it supports.
+        compatibilityDate: "2026-07-21",
         compatibilityFlags: ["nodejs_compat"],
         kvNamespaces: ["RANGE_KV"],
         r2Buckets: ["BACKUP_BUCKET"],
