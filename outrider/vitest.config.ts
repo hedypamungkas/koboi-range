@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-import { cloudflareTest } from "@cloudflare/vitest-pool-workers";
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
 
 // The Outrider runs in Miniflare with REAL ephemeral KV + R2 -- no Cloudflare account, no
 // deploy needed. The Sandbox SDK (@cloudflare/sandbox -> per-session Cloudflare Containers)
@@ -11,8 +11,8 @@ export default defineConfig({
     cloudflareTest({
       main: "src/index.ts",
       miniflare: {
-        // Keep in sync with wrangler.jsonc. Unset, the pool defaults to TODAY, which the locked
-        // workerd binary rejects once the calendar passes the newest date it supports.
+        // Keep in sync with wrangler.jsonc, so tests run with the deployed compatibility date
+        // instead of the pool's own default.
         compatibilityDate: "2026-07-21",
         compatibilityFlags: ["nodejs_compat"],
         kvNamespaces: ["RANGE_KV"],
