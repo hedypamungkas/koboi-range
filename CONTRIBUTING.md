@@ -10,7 +10,7 @@ short version of "how to make a change land cleanly."
 cd outrider
 npm ci
 npm run typecheck   # ship gate: tsc --noEmit over src/
-npm test            # 17 tests; runs fully LOCAL (no Cloudflare account, no deploy)
+npm test            # full suite; runs LOCAL (no Cloudflare account, no deploy)
 ```
 
 If both are green, you're in good shape.

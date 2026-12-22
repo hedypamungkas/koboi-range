@@ -187,7 +187,7 @@ still needs a Paid CF account + deploy (see [Deploy](#deploy-wave-0-proof)).
 cd outrider
 npm ci
 npm run typecheck   # tsc --noEmit over src/ (the ship gate)
-npm test            # vitest: 17 tests across registry / routing / lifecycle / scheduled
+npm test            # vitest: the full local suite
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for conventions and [docs/ROADMAP.md](docs/ROADMAP.md)
